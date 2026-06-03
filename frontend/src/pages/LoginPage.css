@@ -1,0 +1,410 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+/* ─── Reset & Base ─── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ─── Container ─── */
+.auth-container {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(160deg, #0a1628 0%, #0d2744 40%, #0a3d62 70%, #1a6985 100%);
+  font-family: 'DM Sans', sans-serif;
+  padding: 20px;
+}
+
+/* ─── Ocean Wave Animation ─── */
+.ocean-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.wave {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 200%;
+  height: 200px;
+  border-radius: 43% 57% 60% 40% / 50% 50% 50% 50%;
+  animation: waveRoll linear infinite;
+  opacity: 0.08;
+}
+
+.wave1 {
+  background: #38bdf8;
+  height: 180px;
+  animation-duration: 14s;
+  bottom: -60px;
+}
+.wave2 {
+  background: #0ea5e9;
+  height: 160px;
+  animation-duration: 10s;
+  animation-direction: reverse;
+  bottom: -80px;
+  opacity: 0.06;
+}
+.wave3 {
+  background: #7dd3fc;
+  height: 140px;
+  animation-duration: 18s;
+  bottom: -100px;
+  opacity: 0.04;
+}
+
+@keyframes waveRoll {
+  0%   { transform: translateX(0) rotate(0deg); }
+  50%  { transform: translateX(-25%) rotate(180deg); }
+  100% { transform: translateX(-50%) rotate(360deg); }
+}
+
+/* Subtle star/particle dots */
+.auth-container::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 15% 25%, rgba(255,255,255,0.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 75% 15%, rgba(255,255,255,0.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 45% 65%, rgba(255,255,255,0.25) 0%, transparent 100%),
+    radial-gradient(1px 1px at 85% 80%, rgba(255,255,255,0.2) 0%, transparent 100%),
+    radial-gradient(1px 1px at 25% 85%, rgba(255,255,255,0.3) 0%, transparent 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ─── Card ─── */
+.auth-card {
+  position: relative;
+  z-index: 1;
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+  padding: 52px 48px;
+  width: 100%;
+  max-width: 500px;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.05),
+    0 20px 60px rgba(0, 0, 0, 0.5),
+    0 4px 16px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255,255,255,0.1);
+}
+
+/* ─── Logo Section ─── */
+.auth-logo {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.logo-icon {
+  font-size: 36px;
+  line-height: 1;
+  margin-bottom: 10px;
+  filter: drop-shadow(0 2px 8px rgba(56, 189, 248, 0.5));
+  animation: anchorBob 3s ease-in-out infinite;
+}
+
+@keyframes anchorBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+.logo-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.3px;
+  line-height: 1.2;
+}
+
+.logo-sub {
+  font-size: 11px;
+  font-weight: 400;
+  color: rgba(148, 213, 255, 0.7);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+/* ─── Divider ─── */
+.auth-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
+  margin-bottom: 28px;
+}
+
+/* ─── Form ─── */
+.form-title {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: #f0f9ff;
+  margin-bottom: 4px;
+}
+
+.form-subtitle {
+  font-size: 13px;
+  color: rgba(148, 213, 255, 0.6);
+  margin-bottom: 24px;
+}
+
+/* ─── Input Groups ─── */
+.input-group {
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.input-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(186, 230, 253, 0.8);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.input-icon {
+  position: absolute;
+  left: 14px;
+  font-size: 15px;
+  pointer-events: none;
+  opacity: 0.55;
+  z-index: 1;
+}
+
+.auth-input {
+  width: 100%;
+  padding: 14px 48px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  color: #e0f2fe;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  outline: none;
+  transition: all 0.2s ease;
+  display: block;
+}
+
+.auth-input::placeholder {
+  color: rgba(148, 213, 255, 0.3);
+}
+
+.auth-input:focus {
+  border-color: rgba(56, 189, 248, 0.6);
+  background: rgba(255, 255, 255, 0.09);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.12);
+}
+
+.toggle-password {
+  position: absolute;
+  right: 14px;
+  background: none;
+  border: none;
+  color: rgba(148, 213, 255, 0.6);
+  font-size: 11px;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  padding: 6px;
+  transition: color 0.2s;
+  z-index: 1;
+}
+.toggle-password:hover { color: #7dd3fc; }
+
+.match-indicator {
+  position: absolute;
+  right: 12px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* ─── Password Strength ─── */
+.password-strength {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.strength-bar {
+  flex: 1;
+  height: 3px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.strength-fill {
+  height: 100%;
+  border-radius: 99px;
+  transition: width 0.4s ease, background-color 0.4s ease;
+}
+
+.strength-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  min-width: 44px;
+  text-align: right;
+}
+
+/* ─── Error Box ─── */
+.error-box {
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: 8px;
+  color: #fca5a5;
+  font-size: 13px;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+}
+
+/* ─── Submit Button ─── */
+.auth-button {
+  width: 100%;
+  padding: 13px;
+  margin-top: 4px;
+  background: linear-gradient(135deg, #0284c7 0%, #0369a1 50%, #075985 100%);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  letter-spacing: 0.3px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(3, 105, 161, 0.4);
+}
+
+.auth-button::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+  transition: left 0.5s ease;
+}
+
+.auth-button:hover:not(:disabled) {
+  background: linear-gradient(135deg, #0369a1 0%, #075985 50%, #0c4a6e 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 28px rgba(3, 105, 161, 0.5);
+}
+
+.auth-button:hover::before { left: 100%; }
+
+.auth-button:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: 0 4px 14px rgba(3, 105, 161, 0.3);
+}
+
+.auth-button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ─── Spinner ─── */
+.spinner {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  vertical-align: middle;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ─── Switch Link ─── */
+.auth-switch {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 13px;
+  color: rgba(148, 213, 255, 0.6);
+}
+
+.auth-link {
+  color: #38bdf8;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.2s;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.auth-link:hover { color: #7dd3fc; }
+
+/* ─── Responsive ─── */
+@media (max-width: 480px) {
+  .auth-card {
+    padding: 32px 24px;
+    border-radius: 18px;
+  }
+  .logo-text { font-size: 22px; }
+}
+
+/* ─── Label row (password + forgot link) ─── */
+.input-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+/* ─── Forgot password link ─── */
+.forgot-link {
+  background: none; border: none;
+  color: rgba(56, 189, 248, 0.7);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px; font-weight: 500;
+  cursor: pointer; padding: 0;
+  transition: color 0.2s;
+}
+.forgot-link:hover { color: #38bdf8; }
+
+/* ─── Forgot back button ─── */
+.forgot-back {
+  display: inline-flex; align-items: center;
+  color: rgba(148, 213, 255, 0.55);
+  font-size: 13px; cursor: pointer;
+  margin-bottom: 20px; transition: color 0.2s;
+}
+.forgot-back:hover { color: #7dd3fc; }
+
+/* ─── Forgot success ─── */
+.forgot-success { text-align: center; padding: 8px 0; }
+.forgot-success-icon {
+  font-size: 52px; margin-bottom: 18px;
+  animation: anchorBob 2s ease-in-out infinite;
+}

@@ -1,0 +1,147 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+.rt-container {
+  min-height: 100vh; width: 100%;
+  background: linear-gradient(160deg, #020d1a 0%, #051d35 40%, #0a3355 70%, #0d4a7a 100%);
+  font-family: 'DM Sans', sans-serif;
+  position: relative; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  padding: 40px 20px;
+}
+
+/* Waves */
+.rt-bg { position: absolute; inset: 0; pointer-events: none; }
+.rt-wave {
+  position: absolute; bottom: 0; left: 0; width: 200%;
+  border-radius: 43% 57% 56% 44% / 52% 48% 52% 48%;
+  animation: rtWave linear infinite;
+}
+.rt-wave1 { height: 140px; background: rgba(5,60,110,0.9); animation-duration: 8s; bottom: -30px; }
+.rt-wave2 { height: 110px; background: rgba(7,80,140,0.7); animation-duration: 12s; animation-direction: reverse; bottom: -50px; }
+.rt-wave3 { height: 90px; background: rgba(10,100,160,0.5); animation-duration: 16s; bottom: -60px; }
+@keyframes rtWave {
+  0%   { transform: translateX(0) rotate(0deg); }
+  50%  { transform: translateX(-25%) rotate(180deg); }
+  100% { transform: translateX(-50%) rotate(360deg); }
+}
+
+/* Content */
+.rt-content {
+  position: relative; z-index: 1;
+  display: flex; flex-direction: column; align-items: center;
+  width: 100%; max-width: 900px;
+}
+
+/* Header */
+.rt-header { text-align: center; margin-bottom: 28px; }
+.rt-anchor {
+  display: block; font-size: 42px; margin-bottom: 12px;
+  filter: drop-shadow(0 0 12px rgba(56,189,248,0.6));
+  animation: anchorBob 3s ease-in-out infinite;
+}
+@keyframes anchorBob {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-5px); }
+}
+.rt-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px; font-weight: 700;
+  color: #f0f9ff; line-height: 1.2; margin-bottom: 8px;
+}
+.rt-sub { font-size: 14px; color: rgba(125,211,252,0.55); }
+
+/* Port strip */
+.rt-route-strip {
+  display: flex; align-items: center; gap: 14px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 99px;
+  padding: 10px 22px;
+  margin-bottom: 36px;
+  font-size: 13px;
+}
+.rt-strip-port { font-weight: 600; color: #bae6fd; }
+.rt-strip-start { color: #7dd3fc; }
+.rt-strip-end   { color: #86efac; }
+.rt-strip-arrow { color: rgba(148,213,255,0.3); font-size: 11px; letter-spacing: 1px; }
+
+/* Grid */
+.rt-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  width: 100%;
+  margin-bottom: 32px;
+}
+@media (max-width: 700px) {
+  .rt-grid { grid-template-columns: 1fr; max-width: 360px; }
+}
+
+/* Card */
+.rt-card {
+  position: relative;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 20px;
+  padding: 32px 24px 28px;
+  cursor: pointer;
+  text-align: left;
+  color: #e0f2fe;
+  font-family: 'DM Sans', sans-serif;
+  transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+  overflow: hidden;
+}
+.rt-card::before {
+  content: '';
+  position: absolute; inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle at 50% 0%, var(--card-glow), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+.rt-card:hover {
+  border-color: var(--card-color);
+  box-shadow: 0 0 0 1px var(--card-color), 0 12px 32px var(--card-glow);
+}
+.rt-card:hover::before { opacity: 1; }
+
+.rt-card-badge {
+  display: inline-block;
+  font-size: 9px; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: var(--card-color);
+  border: 1px solid var(--card-color);
+  border-radius: 4px;
+  padding: 2px 8px;
+  margin-bottom: 16px;
+  opacity: 0.8;
+}
+.rt-card-icon { font-size: 38px; margin-bottom: 14px; line-height: 1; }
+.rt-card-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px; font-weight: 700;
+  color: #f0f9ff; margin-bottom: 10px; line-height: 1.2;
+}
+.rt-card-desc {
+  font-size: 13px; line-height: 1.6;
+  color: rgba(148,213,255,0.6);
+  margin-bottom: 20px;
+}
+.rt-card-cta {
+  font-size: 13px; font-weight: 600;
+  color: var(--card-color);
+  transition: gap 0.2s;
+}
+
+/* Back */
+.rt-back {
+  background: none; border: none;
+  color: rgba(148,213,255,0.45);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px; cursor: pointer;
+  transition: color 0.2s; padding: 4px;
+}
+.rt-back:hover { color: #7dd3fc; }

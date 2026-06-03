@@ -1,0 +1,27 @@
+.oo-input {
+  display: block;
+  width: 100%;
+  padding: 8px;
+  margin: 6px 0;
+  border-radius: 6px;
+  border: none;
+}
+
+.oo-btn.danger {
+  background: #d32f2f;
+  color: white;
+}
+
+.oo-toast {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: #004080;
+  padding: 10px 16px;
+  border-radius: 8px;
+  color: white;
+  font-weight: 500;
+}
+.oo-toast.error {
+  background: #b71c1c;
+}

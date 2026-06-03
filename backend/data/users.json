@@ -1,0 +1,23 @@
+[
+  {
+    "id": "88c90fef",
+    "name": "Captain Siddharth",
+    "email": "harrypotte0989@gmail.com",
+    "password": "$2b$12$tGCykIB99LQal/rqTnz.neSCTIeHqM3z.UUBtAzE8FyXH.n9QgsjW",
+    "role": "user"
+  },
+  {
+    "id": "93cbb95f",
+    "name": "Siddharth",
+    "email": "mahesunisiddharth555@gmail.com",
+    "password": "$2b$12$tzjqEBk8aMxUzYdjz9kSqO19/2wqE81xu0DAj1VtOVnnvJuDMiZ.u",
+    "role": "admin"
+  },
+  {
+    "id": "0f3d40bc",
+    "name": "Captain Sid",
+    "email": "tylerdurden@gmail.com",
+    "password": "$2b$12$0FIBgOqu0k30fCSPqMN2HuxOwODinP9zac1/R94kJH6D9lJCptQ8G",
+    "role": "user"
+  }
+]
